@@ -4,12 +4,11 @@ from .data import Data, loader
 from .onnx_tools import ort_logits, quantize_int8, session, size_mb
 
 VARIANTS = {
-    "gemm_only": dict(op_types=["Gemm"]),
-    "gemm_only_qoperator": dict(op_types=["Gemm"], qoperator=True),
-    "conv_gemm_reduce_range": dict(op_types=["Conv", "Gemm"], reduce_range=True),
-    "conv_gemm_qoperator": dict(op_types=["Conv", "Gemm"], qoperator=True),
-    "conv_gemm_qoperator_reduce_range": dict(op_types=["Conv", "Gemm"], qoperator=True, reduce_range=True),
-    "conv_gemm_reduce_range_signed": dict(op_types=["Conv", "Gemm"], reduce_range=True, signed_activations=True),
+    "se_convs_fp32": dict(op_types=["Conv", "Gemm"], exclude_se=True),
+    "se_and_depthwise_fp32": dict(op_types=["Conv", "Gemm"], exclude_se=True, exclude_depthwise=True),
+    "only_first_third_convs": dict(op_types=["Conv", "Gemm"], conv_range=(0.0, 0.34)),
+    "only_middle_third_convs": dict(op_types=["Conv", "Gemm"], conv_range=(0.34, 0.67)),
+    "only_last_third_convs": dict(op_types=["Conv", "Gemm"], conv_range=(0.67, 1.0)),
 }
 
 def main(argv=None):

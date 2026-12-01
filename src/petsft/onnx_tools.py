@@ -70,7 +70,8 @@ class _Reader:
 def quantize_int8(fp32_path: str, out_path: str, calibration_ds, n_calibration: int = 200, method: str = "minmax",
                   op_types=None, keep_first_last_fp32: bool = False,
                   exclude_depthwise: bool = False, signed_activations: bool = False, per_channel: bool = True,
-                  qoperator: bool = False, reduce_range: bool = False) -> None:
+                  qoperator: bool = False, reduce_range: bool = False,
+                  exclude_se: bool = False, conv_range=None) -> None:
     """Static INT8 (QDQ) quantization calibrated on training images only."""
     from onnxruntime.quantization import CalibrationDataReader, CalibrationMethod, QuantFormat, QuantType, quantize_static
 
@@ -87,7 +88,7 @@ def quantize_int8(fp32_path: str, out_path: str, calibration_ds, n_calibration: 
         pre = fp32_path
     cm = CalibrationMethod.MinMax if method == "minmax" else CalibrationMethod.Percentile
     exclude = []
-    if keep_first_last_fp32 or exclude_depthwise:
+    if keep_first_last_fp32 or exclude_depthwise or exclude_se or conv_range:
         import onnx
         graph = onnx.load(pre).graph
         nodes = [n for n in graph.node if n.op_type in ("Conv", "Gemm", "MatMul")]
@@ -97,6 +98,20 @@ def quantize_int8(fp32_path: str, out_path: str, calibration_ds, n_calibration: 
             for n in nodes:
                 if n.op_type == "Conv" and any(a.name == "group" and a.i > 1 for a in n.attribute):
                     exclude.append(n.name)
+        convs = [n for n in nodes if n.op_type == "Conv"]
+        if exclude_se:                                          # squeeze-and-excitation convs: fed by global pooling or feeding a hard-sigmoid
+            producer = {o: n for n in graph.node for o in n.output}
+            consumers = {}
+            for n in graph.node:
+                for i in n.input:
+                    consumers.setdefault(i, []).append(n)
+            for n in convs:
+                src = producer.get(n.input[0])
+                if (src is not None and src.op_type == "GlobalAveragePool") or any(c.op_type == "HardSigmoid" for c in consumers.get(n.output[0], [])):
+                    exclude.append(n.name)
+        if conv_range:                                          # quantize only convs in [lo, hi) of the depth order
+            lo, hi = conv_range
+            exclude += [c.name for k, c in enumerate(convs) if not (lo * len(convs) <= k < hi * len(convs))]
     quantize_static(pre, out_path, Reader(calibration_ds, n_calibration), quant_format=QuantFormat.QOperator if qoperator else QuantFormat.QDQ, reduce_range=reduce_range,
                     activation_type=QuantType.QInt8 if signed_activations else QuantType.QUInt8, weight_type=QuantType.QInt8,
                     per_channel=per_channel, calibrate_method=cm,
