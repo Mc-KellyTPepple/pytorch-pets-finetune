@@ -4,13 +4,12 @@ from .data import Data, loader
 from .onnx_tools import ort_logits, quantize_int8, session, size_mb
 
 VARIANTS = {
-    "all_ops": dict(op_types=None, keep_first_last_fp32=False),
-    "conv_gemm_only": dict(op_types=["Conv", "Gemm"], keep_first_last_fp32=False),
-    "conv_gemm_keep_ends_fp32": dict(op_types=["Conv", "Gemm"], keep_first_last_fp32=True),
-    "depthwise_fp32": dict(op_types=["Conv", "Gemm"], exclude_depthwise=True),
-    "signed_activations": dict(op_types=["Conv", "Gemm"], signed_activations=True),
-    "per_tensor_weights": dict(op_types=["Conv", "Gemm"], per_channel=False),
-    "depthwise_fp32_signed": dict(op_types=["Conv", "Gemm"], exclude_depthwise=True, signed_activations=True),
+    "gemm_only": dict(op_types=["Gemm"]),
+    "gemm_only_qoperator": dict(op_types=["Gemm"], qoperator=True),
+    "conv_gemm_reduce_range": dict(op_types=["Conv", "Gemm"], reduce_range=True),
+    "conv_gemm_qoperator": dict(op_types=["Conv", "Gemm"], qoperator=True),
+    "conv_gemm_qoperator_reduce_range": dict(op_types=["Conv", "Gemm"], qoperator=True, reduce_range=True),
+    "conv_gemm_reduce_range_signed": dict(op_types=["Conv", "Gemm"], reduce_range=True, signed_activations=True),
 }
 
 def main(argv=None):

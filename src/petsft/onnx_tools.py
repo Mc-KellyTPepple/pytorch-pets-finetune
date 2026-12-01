@@ -69,7 +69,8 @@ class _Reader:
 
 def quantize_int8(fp32_path: str, out_path: str, calibration_ds, n_calibration: int = 200, method: str = "minmax",
                   op_types=None, keep_first_last_fp32: bool = False,
-                  exclude_depthwise: bool = False, signed_activations: bool = False, per_channel: bool = True) -> None:
+                  exclude_depthwise: bool = False, signed_activations: bool = False, per_channel: bool = True,
+                  qoperator: bool = False, reduce_range: bool = False) -> None:
     """Static INT8 (QDQ) quantization calibrated on training images only."""
     from onnxruntime.quantization import CalibrationDataReader, CalibrationMethod, QuantFormat, QuantType, quantize_static
 
@@ -96,7 +97,7 @@ def quantize_int8(fp32_path: str, out_path: str, calibration_ds, n_calibration: 
             for n in nodes:
                 if n.op_type == "Conv" and any(a.name == "group" and a.i > 1 for a in n.attribute):
                     exclude.append(n.name)
-    quantize_static(pre, out_path, Reader(calibration_ds, n_calibration), quant_format=QuantFormat.QDQ,
+    quantize_static(pre, out_path, Reader(calibration_ds, n_calibration), quant_format=QuantFormat.QOperator if qoperator else QuantFormat.QDQ, reduce_range=reduce_range,
                     activation_type=QuantType.QInt8 if signed_activations else QuantType.QUInt8, weight_type=QuantType.QInt8,
                     per_channel=per_channel, calibrate_method=cm,
                     op_types_to_quantize=op_types, nodes_to_exclude=exclude)
