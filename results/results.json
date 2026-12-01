@@ -186,7 +186,7 @@
         "seed": 0,
         "best_epoch": 7,
         "best_val_accuracy": 0.8926630434782609,
-        "train_seconds": 422.30946826934814,
+        "train_seconds": 306.833909034729,
         "history": [
           {
             "epoch": 1,
@@ -311,7 +311,7 @@
         "seed": 1,
         "best_epoch": 5,
         "best_val_accuracy": 0.873641304347826,
-        "train_seconds": 434.31555342674255,
+        "train_seconds": 308.86706733703613,
         "history": [
           {
             "epoch": 1,
@@ -436,7 +436,7 @@
         "seed": 2,
         "best_epoch": 6,
         "best_val_accuracy": 0.8980978260869565,
-        "train_seconds": 430.2253713607788,
+        "train_seconds": 313.33821201324463,
         "history": [
           {
             "epoch": 1,
@@ -651,99 +651,123 @@
         ]
       },
       "latency": {
-        "median_ms": 1.8570244999409624,
-        "p95_ms": 1.9354400001247996,
+        "median_ms": 1.0745010000619004,
+        "p95_ms": 1.095579000093494,
         "threads": 1,
         "runs": 200
-      }
+      },
+      "val_accuracy": 0.8980978260869565
     },
     "int8": {
-      "calibration": "percentile",
-      "validation_accuracies": {
-        "minmax": 0.03940217391304348,
-        "percentile": 0.06929347826086957
+      "choice": "minmax@34%",
+      "rule": "smallest model within 1 point of fp32 validation accuracy",
+      "validation": {
+        "minmax@20%": {
+          "val_accuracy": 0.8777173913043478,
+          "size_mb": 1.886109
+        },
+        "percentile@20%": {
+          "val_accuracy": 0.876358695652174,
+          "size_mb": 1.88612
+        },
+        "minmax@34%": {
+          "val_accuracy": 0.8926630434782609,
+          "size_mb": 1.945039
+        },
+        "percentile@34%": {
+          "val_accuracy": 0.9008152173913043,
+          "size_mb": 1.945049
+        },
+        "minmax@50%": {
+          "val_accuracy": 0.8845108695652174,
+          "size_mb": 2.1985
+        },
+        "percentile@50%": {
+          "val_accuracy": 0.8926630434782609,
+          "size_mb": 2.198508
+        }
       },
-      "size_mb": 1.905344,
+      "size_mb": 1.945039,
       "test": {
         "accuracy": {
-          "k": 245,
+          "k": 3043,
           "n": 3669,
-          "rate": 0.06677568819841918,
-          "lo": 0.05914269871371379,
-          "hi": 0.07531493757531103
+          "rate": 0.8293813028073045,
+          "lo": 0.8168659776696283,
+          "hi": 0.841207596752966
         },
         "top5_accuracy": {
-          "k": 847,
+          "k": 3593,
           "n": 3669,
-          "rate": 0.23085309348596347,
-          "lo": 0.21750384578897164,
-          "hi": 0.24476536832578893
+          "rate": 0.979285908967021,
+          "lo": 0.9741512031343297,
+          "hi": 0.9834179988699167
         },
-        "macro_f1": 0.031113018616984962,
-        "ece": 0.07230898844010661,
+        "macro_f1": 0.8274670139099396,
+        "ece": 0.2074247532082241,
         "worst_classes": [
           {
-            "class": "American Bulldog",
-            "accuracy": 0.0,
-            "correct": 0,
+            "class": "American Pit Bull Terrier",
+            "accuracy": 0.45,
+            "correct": 45,
             "n": 100
           },
           {
-            "class": "Basset Hound",
-            "accuracy": 0.0,
-            "correct": 0,
+            "class": "Staffordshire Bull Terrier",
+            "accuracy": 0.5168539325842697,
+            "correct": 46,
+            "n": 89
+          },
+          {
+            "class": "Chihuahua",
+            "accuracy": 0.59,
+            "correct": 59,
             "n": 100
           },
           {
-            "class": "Birman",
-            "accuracy": 0.0,
-            "correct": 0,
+            "class": "British Shorthair",
+            "accuracy": 0.71,
+            "correct": 71,
             "n": 100
           },
           {
-            "class": "Boxer",
-            "accuracy": 0.0,
-            "correct": 0,
-            "n": 99
-          },
-          {
-            "class": "English Cocker Spaniel",
-            "accuracy": 0.0,
-            "correct": 0,
+            "class": "Russian Blue",
+            "accuracy": 0.71,
+            "correct": 71,
             "n": 100
           }
         ],
         "top_confusions": [
           {
-            "true": "Yorkshire Terrier",
-            "predicted": "Pomeranian",
-            "count": 72
+            "true": "American Pit Bull Terrier",
+            "predicted": "American Bulldog",
+            "count": 22
           },
           {
-            "true": "Maine Coon",
-            "predicted": "Pomeranian",
-            "count": 63
+            "true": "Bengal",
+            "predicted": "Egyptian Mau",
+            "count": 17
           },
           {
-            "true": "Persian",
-            "predicted": "Pomeranian",
-            "count": 61
+            "true": "Birman",
+            "predicted": "Ragdoll",
+            "count": 17
           },
           {
-            "true": "Keeshond",
-            "predicted": "Pomeranian",
-            "count": 60
+            "true": "Ragdoll",
+            "predicted": "Birman",
+            "count": 17
           },
           {
-            "true": "British Shorthair",
-            "predicted": "Pomeranian",
-            "count": 59
+            "true": "Staffordshire Bull Terrier",
+            "predicted": "American Bulldog",
+            "count": 14
           }
         ]
       },
       "latency": {
-        "median_ms": 1.7676080001365335,
-        "p95_ms": 1.8348019998484233,
+        "median_ms": 0.9615840000378739,
+        "p95_ms": 0.9768580000582006,
         "threads": 1,
         "runs": 200
       }
@@ -788,5 +812,5 @@
     "Wheaten Terrier",
     "Yorkshire Terrier"
   ],
-  "total_seconds": 1510.6647481918335
+  "total_seconds": 1124.7548253536224
 }
