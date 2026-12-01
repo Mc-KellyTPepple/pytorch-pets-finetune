@@ -1,0 +1,21 @@
+name: quant-experiment
+# Manual only. Compares INT8 settings on the committed fp32 model, scored on validation images. Commits nothing.
+on:
+  workflow_dispatch:
+jobs:
+  quant:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+      - run: PYTHONPATH=src python -m petsft.quant_experiment
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quant-experiment
+          path: runs/quant/quant_experiment.json

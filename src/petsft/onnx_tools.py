@@ -52,8 +52,11 @@ def parity(model, sess, dl, max_batches: int = 4) -> dict:
 class _Reader:
     def __init__(self, ds, n: int):
         self.batches = []
-        for i in range(min(n, len(ds))):
-            x, _ = ds[i]
+        # The training subset is ordered by breed, so take images spread evenly across the whole set,
+        # not the first n (which would cover only a few breeds).
+        idx = np.unique(np.linspace(0, len(ds) - 1, min(n, len(ds))).round().astype(int))
+        for i in idx:
+            x, _ = ds[int(i)]
             self.batches.append({"input": x.unsqueeze(0).numpy()})
         self.it = iter(self.batches)
 
@@ -64,7 +67,8 @@ class _Reader:
         self.it = iter(self.batches)
 
 
-def quantize_int8(fp32_path: str, out_path: str, calibration_ds, n_calibration: int = 200, method: str = "minmax") -> None:
+def quantize_int8(fp32_path: str, out_path: str, calibration_ds, n_calibration: int = 200, method: str = "minmax",
+                  op_types=None, keep_first_last_fp32: bool = False) -> None:
     """Static INT8 (QDQ) quantization calibrated on training images only."""
     from onnxruntime.quantization import CalibrationDataReader, CalibrationMethod, QuantFormat, QuantType, quantize_static
 
@@ -80,8 +84,14 @@ def quantize_int8(fp32_path: str, out_path: str, calibration_ds, n_calibration: 
         print(f"quant_pre_process skipped: {type(exc).__name__}: {str(exc)[:120]}")
         pre = fp32_path
     cm = CalibrationMethod.MinMax if method == "minmax" else CalibrationMethod.Percentile
+    exclude = []
+    if keep_first_last_fp32:
+        import onnx
+        nodes = [n for n in onnx.load(pre).graph.node if n.op_type in ("Conv", "Gemm", "MatMul")]
+        exclude = [nodes[0].name, nodes[-1].name]
     quantize_static(pre, out_path, Reader(calibration_ds, n_calibration), quant_format=QuantFormat.QDQ,
-                    activation_type=QuantType.QUInt8, weight_type=QuantType.QInt8, per_channel=True, calibrate_method=cm)
+                    activation_type=QuantType.QUInt8, weight_type=QuantType.QInt8, per_channel=True, calibrate_method=cm,
+                    op_types_to_quantize=op_types, nodes_to_exclude=exclude)
     if pre != fp32_path and os.path.exists(pre):
         os.remove(pre)
 
