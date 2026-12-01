@@ -83,21 +83,32 @@ def run(args) -> dict:
     test_dl, val_dl = loader(data.test), loader(data.val)
     onnx_res = {"fp32": {"size_mb": size_mb(fp32), "parity_with_pytorch": parity(chosen["model"], sess32, test_dl),
                          "test": M.summarize(ort_logits(sess32, test_dl), data.test_labels, data.classes), "latency": latency(fp32)}}
+    # INT8: static QDQ, calibrated on training images only. The first convolutions of MobileNetV3 are very sensitive
+    # (quantizing them took validation accuracy from ~0.90 to ~0.05 in earlier trials), so the search below chooses where
+    # quantization starts and which calibration method to use, on VALIDATION images only. Rule: the smallest model whose
+    # validation accuracy is within one point of fp32. The test set plays no part in the choice.
+    fp32_val = float((ort_logits(sess32, val_dl).argmax(1) == data.val_labels).mean())
     candidates = {}
-    for name, path in (("minmax", int8_mm), ("percentile", int8_pc)):
-        try:
-            quantize_int8(fp32, path, data.train_eval, method=name)
-            val_acc = float((ort_logits(session(path), val_dl).argmax(1) == data.val_labels).mean())
-            candidates[name] = (val_acc, path)
-            _log(f"int8 {name}: val accuracy {val_acc:.4f}")
-        except Exception as exc:
-            _log(f"int8 {name} failed: {type(exc).__name__}: {str(exc)[:200]}")
-            onnx_res.setdefault("int8_failures", {})[name] = f"{type(exc).__name__}: {str(exc)[:200]}"
+    for start in (0.20, 0.34, 0.50):
+        for name in ("minmax", "percentile"):
+            key = f"{name}@{int(start * 100)}%"
+            path = os.path.join(args.out_dir, f"pets_int8_{name}_{int(start * 100)}.onnx")
+            try:
+                quantize_int8(fp32, path, data.train_eval, method=name, op_types=["Conv", "Gemm"], conv_range=(start, 1.0))
+                val_acc = float((ort_logits(session(path), val_dl).argmax(1) == data.val_labels).mean())
+                candidates[key] = (val_acc, path, size_mb(path))
+                _log(f"int8 {key}: val accuracy {val_acc:.4f}, {size_mb(path):.2f} MB")
+            except Exception as exc:
+                _log(f"int8 {key} failed: {type(exc).__name__}: {str(exc)[:200]}")
+                onnx_res.setdefault("int8_failures", {})[key] = f"{type(exc).__name__}: {str(exc)[:200]}"
+    onnx_res["fp32"]["val_accuracy"] = fp32_val
     if candidates:
-        pick = max(candidates, key=lambda k: candidates[k][0])           # calibration method chosen on validation accuracy
+        ok = {k: v for k, v in candidates.items() if v[0] >= fp32_val - 0.01}
+        pick = min(ok, key=lambda k: candidates[k][2]) if ok else max(candidates, key=lambda k: candidates[k][0])
         path = candidates[pick][1]
         s8 = session(path)
-        onnx_res["int8"] = {"calibration": pick, "validation_accuracies": {k: v[0] for k, v in candidates.items()},
+        onnx_res["int8"] = {"choice": pick, "rule": "smallest model within 1 point of fp32 validation accuracy",
+                            "validation": {k: {"val_accuracy": v[0], "size_mb": v[2]} for k, v in candidates.items()},
                             "size_mb": size_mb(path), "test": M.summarize(ort_logits(s8, test_dl), data.test_labels, data.classes),
                             "latency": latency(path)}
         final = os.path.join(args.out_dir, "pets_mobilenetv3_int8.onnx")
