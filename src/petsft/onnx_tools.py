@@ -68,7 +68,8 @@ class _Reader:
 
 
 def quantize_int8(fp32_path: str, out_path: str, calibration_ds, n_calibration: int = 200, method: str = "minmax",
-                  op_types=None, keep_first_last_fp32: bool = False) -> None:
+                  op_types=None, keep_first_last_fp32: bool = False,
+                  exclude_depthwise: bool = False, signed_activations: bool = False, per_channel: bool = True) -> None:
     """Static INT8 (QDQ) quantization calibrated on training images only."""
     from onnxruntime.quantization import CalibrationDataReader, CalibrationMethod, QuantFormat, QuantType, quantize_static
 
@@ -85,12 +86,19 @@ def quantize_int8(fp32_path: str, out_path: str, calibration_ds, n_calibration: 
         pre = fp32_path
     cm = CalibrationMethod.MinMax if method == "minmax" else CalibrationMethod.Percentile
     exclude = []
-    if keep_first_last_fp32:
+    if keep_first_last_fp32 or exclude_depthwise:
         import onnx
-        nodes = [n for n in onnx.load(pre).graph.node if n.op_type in ("Conv", "Gemm", "MatMul")]
-        exclude = [nodes[0].name, nodes[-1].name]
+        graph = onnx.load(pre).graph
+        nodes = [n for n in graph.node if n.op_type in ("Conv", "Gemm", "MatMul")]
+        if keep_first_last_fp32:
+            exclude += [nodes[0].name, nodes[-1].name]
+        if exclude_depthwise:                                   # grouped (depthwise) convolutions stay in fp32
+            for n in nodes:
+                if n.op_type == "Conv" and any(a.name == "group" and a.i > 1 for a in n.attribute):
+                    exclude.append(n.name)
     quantize_static(pre, out_path, Reader(calibration_ds, n_calibration), quant_format=QuantFormat.QDQ,
-                    activation_type=QuantType.QUInt8, weight_type=QuantType.QInt8, per_channel=True, calibrate_method=cm,
+                    activation_type=QuantType.QInt8 if signed_activations else QuantType.QUInt8, weight_type=QuantType.QInt8,
+                    per_channel=per_channel, calibrate_method=cm,
                     op_types_to_quantize=op_types, nodes_to_exclude=exclude)
     if pre != fp32_path and os.path.exists(pre):
         os.remove(pre)

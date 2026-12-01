@@ -7,6 +7,10 @@ VARIANTS = {
     "all_ops": dict(op_types=None, keep_first_last_fp32=False),
     "conv_gemm_only": dict(op_types=["Conv", "Gemm"], keep_first_last_fp32=False),
     "conv_gemm_keep_ends_fp32": dict(op_types=["Conv", "Gemm"], keep_first_last_fp32=True),
+    "depthwise_fp32": dict(op_types=["Conv", "Gemm"], exclude_depthwise=True),
+    "signed_activations": dict(op_types=["Conv", "Gemm"], signed_activations=True),
+    "per_tensor_weights": dict(op_types=["Conv", "Gemm"], per_channel=False),
+    "depthwise_fp32_signed": dict(op_types=["Conv", "Gemm"], exclude_depthwise=True, signed_activations=True),
 }
 
 def main(argv=None):
