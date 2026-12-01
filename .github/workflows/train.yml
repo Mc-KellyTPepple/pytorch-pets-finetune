@@ -1,0 +1,47 @@
+name: train
+# Manual only. Trains on GitHub's CPU machines, evaluates on the held-out test set, exports ONNX and INT8,
+# and (for a full run) commits results/results.json and the models. A smoke run is tiny and commits nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      smoke:
+        description: "Smoke run (4 images per breed, 1 epoch, 1 seed; commits nothing)"
+        type: boolean
+        default: true
+permissions:
+  contents: write
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install CPU PyTorch and the pinned requirements
+        run: |
+          pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+      - name: Smoke run
+        if: ${{ inputs.smoke }}
+        run: PYTHONPATH=src python -m petsft --data-dir data --out-dir runs/smoke --limit-per-class 4 --epochs 1 --seeds 0
+      - name: Full run
+        if: ${{ !inputs.smoke }}
+        run: PYTHONPATH=src python -m petsft --data-dir data --out-dir runs/full --epochs 8 --seeds 0 1 2
+      - name: Keep the outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: run-output
+          path: runs/
+      - name: Commit results and models (full run only)
+        if: ${{ !inputs.smoke }}
+        run: |
+          mkdir -p results models
+          cp runs/full/results.json results/results.json
+          cp runs/full/pets_mobilenetv3_fp32.onnx runs/full/pets_mobilenetv3_int8.onnx models/ || true
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add results/results.json models
+          git commit -m "Full run results and models [skip ci]" || echo "nothing to commit"
+          git pull --rebase -q && git push

@@ -1,0 +1,8 @@
+# CPU build of PyTorch; install with:
+#   pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu
+#   pip install -r requirements.txt
+numpy==1.26.4
+scikit-learn==1.5.2
+pillow==10.4.0
+onnx==1.17.0
+onnxruntime==1.20.1
