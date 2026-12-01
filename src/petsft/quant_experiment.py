@@ -4,11 +4,11 @@ from .data import Data, loader
 from .onnx_tools import ort_logits, quantize_int8, session, size_mb
 
 VARIANTS = {
-    "se_convs_fp32": dict(op_types=["Conv", "Gemm"], exclude_se=True),
-    "se_and_depthwise_fp32": dict(op_types=["Conv", "Gemm"], exclude_se=True, exclude_depthwise=True),
-    "only_first_third_convs": dict(op_types=["Conv", "Gemm"], conv_range=(0.0, 0.34)),
-    "only_middle_third_convs": dict(op_types=["Conv", "Gemm"], conv_range=(0.34, 0.67)),
-    "only_last_third_convs": dict(op_types=["Conv", "Gemm"], conv_range=(0.67, 1.0)),
+    "convs_from_20pct": dict(op_types=["Conv", "Gemm"], conv_range=(0.20, 1.0)),
+    "convs_from_34pct": dict(op_types=["Conv", "Gemm"], conv_range=(0.34, 1.0)),
+    "convs_from_34pct_se_fp32": dict(op_types=["Conv", "Gemm"], conv_range=(0.34, 1.0), exclude_se=True),
+    "convs_from_50pct": dict(op_types=["Conv", "Gemm"], conv_range=(0.50, 1.0)),
+    "se_and_depthwise_fp32_from_20pct": dict(op_types=["Conv", "Gemm"], conv_range=(0.20, 1.0), exclude_se=True, exclude_depthwise=True),
 }
 
 def main(argv=None):
