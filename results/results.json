@@ -1,0 +1,792 @@
+{
+  "environment": {
+    "python": "3.11.18",
+    "torch": "2.5.1+cpu",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "cpu_count": 4,
+    "smoke_run": false
+  },
+  "data": {
+    "train": 2944,
+    "val": 736,
+    "test": 3669,
+    "classes": 37
+  },
+  "settings": {
+    "epochs": 8,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "model": "MobileNetV3-Small (ImageNet weights)"
+  },
+  "baselines": {
+    "majority_class": {
+      "predicts": "Abyssinian",
+      "accuracy": {
+        "k": 98,
+        "n": 3669,
+        "rate": 0.026710275279367673,
+        "lo": 0.02196733573432265,
+        "hi": 0.03244328736469692
+      },
+      "top5_accuracy": {
+        "k": 498,
+        "n": 3669,
+        "rate": 0.1357318070318888,
+        "lo": 0.12502931548614188,
+        "hi": 0.147196309490443
+      },
+      "macro_f1": 0.001406237668515343,
+      "ece": 0.04349638177267243,
+      "worst_classes": [
+        {
+          "class": "American Bulldog",
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 100
+        },
+        {
+          "class": "American Pit Bull Terrier",
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 100
+        },
+        {
+          "class": "Basset Hound",
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 100
+        },
+        {
+          "class": "Beagle",
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 100
+        },
+        {
+          "class": "Bengal",
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 100
+        }
+      ],
+      "top_confusions": [
+        {
+          "true": "American Bulldog",
+          "predicted": "Abyssinian",
+          "count": 100
+        },
+        {
+          "true": "American Pit Bull Terrier",
+          "predicted": "Abyssinian",
+          "count": 100
+        },
+        {
+          "true": "Basset Hound",
+          "predicted": "Abyssinian",
+          "count": 100
+        },
+        {
+          "true": "Beagle",
+          "predicted": "Abyssinian",
+          "count": 100
+        },
+        {
+          "true": "Bengal",
+          "predicted": "Abyssinian",
+          "count": 100
+        }
+      ]
+    },
+    "linear_probe_frozen_features": {
+      "C": 1.0,
+      "val_accuracy": 0.904891304347826,
+      "accuracy": {
+        "k": 3132,
+        "n": 3669,
+        "rate": 0.8536385936222404,
+        "lo": 0.8418311693665312,
+        "hi": 0.8647062429738213
+      },
+      "top5_accuracy": {
+        "k": 3615,
+        "n": 3669,
+        "rate": 0.9852820932134096,
+        "lo": 0.980847017257668,
+        "hi": 0.9887020098498447
+      },
+      "macro_f1": 0.8524780100398576,
+      "ece": 0.018946758861417147,
+      "worst_classes": [
+        {
+          "class": "American Pit Bull Terrier",
+          "accuracy": 0.53,
+          "correct": 53,
+          "n": 100
+        },
+        {
+          "class": "Staffordshire Bull Terrier",
+          "accuracy": 0.6629213483146067,
+          "correct": 59,
+          "n": 89
+        },
+        {
+          "class": "Maine Coon",
+          "accuracy": 0.69,
+          "correct": 69,
+          "n": 100
+        },
+        {
+          "class": "British Shorthair",
+          "accuracy": 0.72,
+          "correct": 72,
+          "n": 100
+        },
+        {
+          "class": "Ragdoll",
+          "accuracy": 0.75,
+          "correct": 75,
+          "n": 100
+        }
+      ],
+      "top_confusions": [
+        {
+          "true": "Birman",
+          "predicted": "Ragdoll",
+          "count": 16
+        },
+        {
+          "true": "American Pit Bull Terrier",
+          "predicted": "Staffordshire Bull Terrier",
+          "count": 15
+        },
+        {
+          "true": "American Pit Bull Terrier",
+          "predicted": "American Bulldog",
+          "count": 14
+        },
+        {
+          "true": "Maine Coon",
+          "predicted": "Bengal",
+          "count": 14
+        },
+        {
+          "true": "Ragdoll",
+          "predicted": "Birman",
+          "count": 13
+        }
+      ]
+    }
+  },
+  "finetune": {
+    "seeds": [
+      {
+        "seed": 0,
+        "best_epoch": 7,
+        "best_val_accuracy": 0.8926630434782609,
+        "train_seconds": 422.30946826934814,
+        "history": [
+          {
+            "epoch": 1,
+            "train_loss": 3.2912426513174307,
+            "val_accuracy": 0.6195652173913043
+          },
+          {
+            "epoch": 2,
+            "train_loss": 1.5552363551181296,
+            "val_accuracy": 0.8233695652173914
+          },
+          {
+            "epoch": 3,
+            "train_loss": 1.1509327966233958,
+            "val_accuracy": 0.8627717391304348
+          },
+          {
+            "epoch": 4,
+            "train_loss": 1.0248502311499224,
+            "val_accuracy": 0.8831521739130435
+          },
+          {
+            "epoch": 5,
+            "train_loss": 0.9466888451057932,
+            "val_accuracy": 0.8913043478260869
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.9201743447262308,
+            "val_accuracy": 0.8885869565217391
+          },
+          {
+            "epoch": 7,
+            "train_loss": 0.9029302376767864,
+            "val_accuracy": 0.8926630434782609
+          },
+          {
+            "epoch": 8,
+            "train_loss": 0.9009697100390559,
+            "val_accuracy": 0.8926630434782609
+          }
+        ],
+        "test": {
+          "accuracy": {
+            "k": 3112,
+            "n": 3669,
+            "rate": 0.8481875170346144,
+            "lo": 0.8362123641992192,
+            "hi": 0.8594342980472551
+          },
+          "top5_accuracy": {
+            "k": 3600,
+            "n": 3669,
+            "rate": 0.9811937857726901,
+            "lo": 0.976268525052296,
+            "hi": 0.9851124394848079
+          },
+          "macro_f1": 0.8465373954828256,
+          "ece": 0.17598990404165613,
+          "worst_classes": [
+            {
+              "class": "American Pit Bull Terrier",
+              "accuracy": 0.46,
+              "correct": 46,
+              "n": 100
+            },
+            {
+              "class": "Staffordshire Bull Terrier",
+              "accuracy": 0.5955056179775281,
+              "correct": 53,
+              "n": 89
+            },
+            {
+              "class": "British Shorthair",
+              "accuracy": 0.73,
+              "correct": 73,
+              "n": 100
+            },
+            {
+              "class": "Chihuahua",
+              "accuracy": 0.73,
+              "correct": 73,
+              "n": 100
+            },
+            {
+              "class": "Maine Coon",
+              "accuracy": 0.74,
+              "correct": 74,
+              "n": 100
+            }
+          ],
+          "top_confusions": [
+            {
+              "true": "American Pit Bull Terrier",
+              "predicted": "Staffordshire Bull Terrier",
+              "count": 23
+            },
+            {
+              "true": "American Pit Bull Terrier",
+              "predicted": "American Bulldog",
+              "count": 14
+            },
+            {
+              "true": "Birman",
+              "predicted": "Ragdoll",
+              "count": 12
+            },
+            {
+              "true": "British Shorthair",
+              "predicted": "Russian Blue",
+              "count": 11
+            },
+            {
+              "true": "Ragdoll",
+              "predicted": "Birman",
+              "count": 11
+            }
+          ]
+        }
+      },
+      {
+        "seed": 1,
+        "best_epoch": 5,
+        "best_val_accuracy": 0.873641304347826,
+        "train_seconds": 434.31555342674255,
+        "history": [
+          {
+            "epoch": 1,
+            "train_loss": 3.3031621704930845,
+            "val_accuracy": 0.6100543478260869
+          },
+          {
+            "epoch": 2,
+            "train_loss": 1.544770378133525,
+            "val_accuracy": 0.8165760869565217
+          },
+          {
+            "epoch": 3,
+            "train_loss": 1.1402133521826372,
+            "val_accuracy": 0.8491847826086957
+          },
+          {
+            "epoch": 4,
+            "train_loss": 1.0315683924633523,
+            "val_accuracy": 0.8586956521739131
+          },
+          {
+            "epoch": 5,
+            "train_loss": 0.9631395612073981,
+            "val_accuracy": 0.873641304347826
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.9277338618817537,
+            "val_accuracy": 0.8682065217391305
+          },
+          {
+            "epoch": 7,
+            "train_loss": 0.9066168497438016,
+            "val_accuracy": 0.8722826086956522
+          },
+          {
+            "epoch": 8,
+            "train_loss": 0.8908141346081443,
+            "val_accuracy": 0.8695652173913043
+          }
+        ],
+        "test": {
+          "accuracy": {
+            "k": 3109,
+            "n": 3669,
+            "rate": 0.8473698555464704,
+            "lo": 0.835369996474326,
+            "hi": 0.8586430532580664
+          },
+          "top5_accuracy": {
+            "k": 3603,
+            "n": 3669,
+            "rate": 0.982011447260834,
+            "lo": 0.9771793786187739,
+            "hi": 0.9858351984324116
+          },
+          "macro_f1": 0.8460968819440058,
+          "ece": 0.1935064267944854,
+          "worst_classes": [
+            {
+              "class": "American Pit Bull Terrier",
+              "accuracy": 0.45,
+              "correct": 45,
+              "n": 100
+            },
+            {
+              "class": "Staffordshire Bull Terrier",
+              "accuracy": 0.6404494382022472,
+              "correct": 57,
+              "n": 89
+            },
+            {
+              "class": "Maine Coon",
+              "accuracy": 0.73,
+              "correct": 73,
+              "n": 100
+            },
+            {
+              "class": "Chihuahua",
+              "accuracy": 0.74,
+              "correct": 74,
+              "n": 100
+            },
+            {
+              "class": "British Shorthair",
+              "accuracy": 0.75,
+              "correct": 75,
+              "n": 100
+            }
+          ],
+          "top_confusions": [
+            {
+              "true": "American Pit Bull Terrier",
+              "predicted": "Staffordshire Bull Terrier",
+              "count": 25
+            },
+            {
+              "true": "American Pit Bull Terrier",
+              "predicted": "American Bulldog",
+              "count": 16
+            },
+            {
+              "true": "Ragdoll",
+              "predicted": "Birman",
+              "count": 15
+            },
+            {
+              "true": "Chihuahua",
+              "predicted": "Shiba Inu",
+              "count": 14
+            },
+            {
+              "true": "Birman",
+              "predicted": "Ragdoll",
+              "count": 13
+            }
+          ]
+        }
+      },
+      {
+        "seed": 2,
+        "best_epoch": 6,
+        "best_val_accuracy": 0.8980978260869565,
+        "train_seconds": 430.2253713607788,
+        "history": [
+          {
+            "epoch": 1,
+            "train_loss": 3.282503682634105,
+            "val_accuracy": 0.6480978260869565
+          },
+          {
+            "epoch": 2,
+            "train_loss": 1.5364914588306262,
+            "val_accuracy": 0.8396739130434783
+          },
+          {
+            "epoch": 3,
+            "train_loss": 1.142924482407777,
+            "val_accuracy": 0.8777173913043478
+          },
+          {
+            "epoch": 4,
+            "train_loss": 1.0227603640245355,
+            "val_accuracy": 0.8940217391304348
+          },
+          {
+            "epoch": 5,
+            "train_loss": 0.9536998077579166,
+            "val_accuracy": 0.8926630434782609
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.9260582457418027,
+            "val_accuracy": 0.8980978260869565
+          },
+          {
+            "epoch": 7,
+            "train_loss": 0.9081050598103068,
+            "val_accuracy": 0.8967391304347826
+          },
+          {
+            "epoch": 8,
+            "train_loss": 0.9007371223491171,
+            "val_accuracy": 0.8953804347826086
+          }
+        ],
+        "test": {
+          "accuracy": {
+            "k": 3119,
+            "n": 3669,
+            "rate": 0.8500953938402834,
+            "lo": 0.8381783440483763,
+            "hi": 0.8612800807309553
+          },
+          "top5_accuracy": {
+            "k": 3603,
+            "n": 3669,
+            "rate": 0.982011447260834,
+            "lo": 0.9771793786187739,
+            "hi": 0.9858351984324116
+          },
+          "macro_f1": 0.8481676030630846,
+          "ece": 0.18538294703836466,
+          "worst_classes": [
+            {
+              "class": "American Pit Bull Terrier",
+              "accuracy": 0.46,
+              "correct": 46,
+              "n": 100
+            },
+            {
+              "class": "Staffordshire Bull Terrier",
+              "accuracy": 0.5730337078651685,
+              "correct": 51,
+              "n": 89
+            },
+            {
+              "class": "Chihuahua",
+              "accuracy": 0.68,
+              "correct": 68,
+              "n": 100
+            },
+            {
+              "class": "Maine Coon",
+              "accuracy": 0.73,
+              "correct": 73,
+              "n": 100
+            },
+            {
+              "class": "British Shorthair",
+              "accuracy": 0.74,
+              "correct": 74,
+              "n": 100
+            }
+          ],
+          "top_confusions": [
+            {
+              "true": "American Pit Bull Terrier",
+              "predicted": "American Bulldog",
+              "count": 18
+            },
+            {
+              "true": "Birman",
+              "predicted": "Ragdoll",
+              "count": 18
+            },
+            {
+              "true": "American Pit Bull Terrier",
+              "predicted": "Staffordshire Bull Terrier",
+              "count": 16
+            },
+            {
+              "true": "Ragdoll",
+              "predicted": "Birman",
+              "count": 15
+            },
+            {
+              "true": "Staffordshire Bull Terrier",
+              "predicted": "American Bulldog",
+              "count": 12
+            }
+          ]
+        }
+      }
+    ],
+    "test_accuracy_mean": 0.848550922140456,
+    "test_accuracy_sd": 0.0013986376231798585
+  },
+  "selected_seed": {
+    "seed": 2,
+    "chosen_by": "best validation accuracy"
+  },
+  "onnx": {
+    "fp32": {
+      "size_mb": 6.232748,
+      "parity_with_pytorch": {
+        "max_abs_logit_difference": 3.218650817871094e-05,
+        "top1_agreement": 1.0,
+        "images": 256
+      },
+      "test": {
+        "accuracy": {
+          "k": 3119,
+          "n": 3669,
+          "rate": 0.8500953938402834,
+          "lo": 0.8381783440483763,
+          "hi": 0.8612800807309553
+        },
+        "top5_accuracy": {
+          "k": 3603,
+          "n": 3669,
+          "rate": 0.982011447260834,
+          "lo": 0.9771793786187739,
+          "hi": 0.9858351984324116
+        },
+        "macro_f1": 0.8481676030630846,
+        "ece": 0.18538301325491743,
+        "worst_classes": [
+          {
+            "class": "American Pit Bull Terrier",
+            "accuracy": 0.46,
+            "correct": 46,
+            "n": 100
+          },
+          {
+            "class": "Staffordshire Bull Terrier",
+            "accuracy": 0.5730337078651685,
+            "correct": 51,
+            "n": 89
+          },
+          {
+            "class": "Chihuahua",
+            "accuracy": 0.68,
+            "correct": 68,
+            "n": 100
+          },
+          {
+            "class": "Maine Coon",
+            "accuracy": 0.73,
+            "correct": 73,
+            "n": 100
+          },
+          {
+            "class": "British Shorthair",
+            "accuracy": 0.74,
+            "correct": 74,
+            "n": 100
+          }
+        ],
+        "top_confusions": [
+          {
+            "true": "American Pit Bull Terrier",
+            "predicted": "American Bulldog",
+            "count": 18
+          },
+          {
+            "true": "Birman",
+            "predicted": "Ragdoll",
+            "count": 18
+          },
+          {
+            "true": "American Pit Bull Terrier",
+            "predicted": "Staffordshire Bull Terrier",
+            "count": 16
+          },
+          {
+            "true": "Ragdoll",
+            "predicted": "Birman",
+            "count": 15
+          },
+          {
+            "true": "Staffordshire Bull Terrier",
+            "predicted": "American Bulldog",
+            "count": 12
+          }
+        ]
+      },
+      "latency": {
+        "median_ms": 1.8570244999409624,
+        "p95_ms": 1.9354400001247996,
+        "threads": 1,
+        "runs": 200
+      }
+    },
+    "int8": {
+      "calibration": "percentile",
+      "validation_accuracies": {
+        "minmax": 0.03940217391304348,
+        "percentile": 0.06929347826086957
+      },
+      "size_mb": 1.905344,
+      "test": {
+        "accuracy": {
+          "k": 245,
+          "n": 3669,
+          "rate": 0.06677568819841918,
+          "lo": 0.05914269871371379,
+          "hi": 0.07531493757531103
+        },
+        "top5_accuracy": {
+          "k": 847,
+          "n": 3669,
+          "rate": 0.23085309348596347,
+          "lo": 0.21750384578897164,
+          "hi": 0.24476536832578893
+        },
+        "macro_f1": 0.031113018616984962,
+        "ece": 0.07230898844010661,
+        "worst_classes": [
+          {
+            "class": "American Bulldog",
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          {
+            "class": "Basset Hound",
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          {
+            "class": "Birman",
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          {
+            "class": "Boxer",
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 99
+          },
+          {
+            "class": "English Cocker Spaniel",
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          }
+        ],
+        "top_confusions": [
+          {
+            "true": "Yorkshire Terrier",
+            "predicted": "Pomeranian",
+            "count": 72
+          },
+          {
+            "true": "Maine Coon",
+            "predicted": "Pomeranian",
+            "count": 63
+          },
+          {
+            "true": "Persian",
+            "predicted": "Pomeranian",
+            "count": 61
+          },
+          {
+            "true": "Keeshond",
+            "predicted": "Pomeranian",
+            "count": 60
+          },
+          {
+            "true": "British Shorthair",
+            "predicted": "Pomeranian",
+            "count": 59
+          }
+        ]
+      },
+      "latency": {
+        "median_ms": 1.7676080001365335,
+        "p95_ms": 1.8348019998484233,
+        "threads": 1,
+        "runs": 200
+      }
+    }
+  },
+  "classes": [
+    "Abyssinian",
+    "American Bulldog",
+    "American Pit Bull Terrier",
+    "Basset Hound",
+    "Beagle",
+    "Bengal",
+    "Birman",
+    "Bombay",
+    "Boxer",
+    "British Shorthair",
+    "Chihuahua",
+    "Egyptian Mau",
+    "English Cocker Spaniel",
+    "English Setter",
+    "German Shorthaired",
+    "Great Pyrenees",
+    "Havanese",
+    "Japanese Chin",
+    "Keeshond",
+    "Leonberger",
+    "Maine Coon",
+    "Miniature Pinscher",
+    "Newfoundland",
+    "Persian",
+    "Pomeranian",
+    "Pug",
+    "Ragdoll",
+    "Russian Blue",
+    "Saint Bernard",
+    "Samoyed",
+    "Scottish Terrier",
+    "Shiba Inu",
+    "Siamese",
+    "Sphynx",
+    "Staffordshire Bull Terrier",
+    "Wheaten Terrier",
+    "Yorkshire Terrier"
+  ],
+  "total_seconds": 1510.6647481918335
+}
