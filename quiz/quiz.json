@@ -1,0 +1,320 @@
+{
+ "seed": 2026,
+ "n": 12,
+ "model": "fine-tuned MobileNetV3, INT8 ONNX",
+ "modelRightCount": 11,
+ "items": [
+  {
+   "img": "p1.jpg",
+   "truth": "Beagle",
+   "options": [
+    "Shiba Inu",
+    "Saint Bernard",
+    "Basset Hound",
+    "Beagle"
+   ],
+   "model": [
+    {
+     "breed": "Beagle",
+     "p": 0.533
+    },
+    {
+     "breed": "Basset Hound",
+     "p": 0.226
+    },
+    {
+     "breed": "Shiba Inu",
+     "p": 0.064
+    }
+   ],
+   "modelRight": true,
+   "isCat": true
+  },
+  {
+   "img": "p2.jpg",
+   "truth": "English Setter",
+   "options": [
+    "Maine Coon",
+    "Japanese Chin",
+    "American Bulldog",
+    "English Setter"
+   ],
+   "model": [
+    {
+     "breed": "American Bulldog",
+     "p": 0.23
+    },
+    {
+     "breed": "English Setter",
+     "p": 0.132
+    },
+    {
+     "breed": "Maine Coon",
+     "p": 0.084
+    }
+   ],
+   "modelRight": false,
+   "isCat": true
+  },
+  {
+   "img": "p3.jpg",
+   "truth": "Maine Coon",
+   "options": [
+    "Bengal",
+    "Ragdoll",
+    "Maine Coon",
+    "Egyptian Mau"
+   ],
+   "model": [
+    {
+     "breed": "Maine Coon",
+     "p": 0.571
+    },
+    {
+     "breed": "Bengal",
+     "p": 0.132
+    },
+    {
+     "breed": "Egyptian Mau",
+     "p": 0.108
+    }
+   ],
+   "modelRight": true,
+   "isCat": true
+  },
+  {
+   "img": "p4.jpg",
+   "truth": "Miniature Pinscher",
+   "options": [
+    "Siamese",
+    "Miniature Pinscher",
+    "Chihuahua",
+    "Boxer"
+   ],
+   "model": [
+    {
+     "breed": "Miniature Pinscher",
+     "p": 0.876
+    },
+    {
+     "breed": "Chihuahua",
+     "p": 0.023
+    },
+    {
+     "breed": "Siamese",
+     "p": 0.012
+    }
+   ],
+   "modelRight": true,
+   "isCat": true
+  },
+  {
+   "img": "p5.jpg",
+   "truth": "Ragdoll",
+   "options": [
+    "Ragdoll",
+    "Samoyed",
+    "Birman",
+    "Maine Coon"
+   ],
+   "model": [
+    {
+     "breed": "Ragdoll",
+     "p": 0.88
+    },
+    {
+     "breed": "Birman",
+     "p": 0.047
+    },
+    {
+     "breed": "Maine Coon",
+     "p": 0.016
+    }
+   ],
+   "modelRight": true,
+   "isCat": true
+  },
+  {
+   "img": "p6.jpg",
+   "truth": "Wheaten Terrier",
+   "options": [
+    "Wheaten Terrier",
+    "Scottish Terrier",
+    "Yorkshire Terrier",
+    "Havanese"
+   ],
+   "model": [
+    {
+     "breed": "Wheaten Terrier",
+     "p": 0.982
+    },
+    {
+     "breed": "Havanese",
+     "p": 0.007
+    },
+    {
+     "breed": "Scottish Terrier",
+     "p": 0.002
+    }
+   ],
+   "modelRight": true,
+   "isCat": true
+  },
+  {
+   "img": "p7.jpg",
+   "truth": "Beagle",
+   "options": [
+    "Basset Hound",
+    "American Bulldog",
+    "Shiba Inu",
+    "Beagle"
+   ],
+   "model": [
+    {
+     "breed": "Beagle",
+     "p": 0.349
+    },
+    {
+     "breed": "American Bulldog",
+     "p": 0.2
+    },
+    {
+     "breed": "Shiba Inu",
+     "p": 0.099
+    }
+   ],
+   "modelRight": true,
+   "isCat": true
+  },
+  {
+   "img": "p8.jpg",
+   "truth": "Yorkshire Terrier",
+   "options": [
+    "Havanese",
+    "Scottish Terrier",
+    "Yorkshire Terrier",
+    "Sphynx"
+   ],
+   "model": [
+    {
+     "breed": "Yorkshire Terrier",
+     "p": 0.864
+    },
+    {
+     "breed": "Havanese",
+     "p": 0.032
+    },
+    {
+     "breed": "Scottish Terrier",
+     "p": 0.019
+    }
+   ],
+   "modelRight": true,
+   "isCat": true
+  },
+  {
+   "img": "p9.jpg",
+   "truth": "British Shorthair",
+   "options": [
+    "Persian",
+    "Staffordshire Bull Terrier",
+    "Russian Blue",
+    "British Shorthair"
+   ],
+   "model": [
+    {
+     "breed": "British Shorthair",
+     "p": 0.751
+    },
+    {
+     "breed": "Russian Blue",
+     "p": 0.105
+    },
+    {
+     "breed": "Staffordshire Bull Terrier",
+     "p": 0.024
+    }
+   ],
+   "modelRight": true,
+   "isCat": true
+  },
+  {
+   "img": "p10.jpg",
+   "truth": "Yorkshire Terrier",
+   "options": [
+    "Maine Coon",
+    "Japanese Chin",
+    "Yorkshire Terrier",
+    "Havanese"
+   ],
+   "model": [
+    {
+     "breed": "Yorkshire Terrier",
+     "p": 0.463
+    },
+    {
+     "breed": "Maine Coon",
+     "p": 0.088
+    },
+    {
+     "breed": "Havanese",
+     "p": 0.079
+    }
+   ],
+   "modelRight": true,
+   "isCat": true
+  },
+  {
+   "img": "p11.jpg",
+   "truth": "Pomeranian",
+   "options": [
+    "Ragdoll",
+    "Shiba Inu",
+    "Samoyed",
+    "Pomeranian"
+   ],
+   "model": [
+    {
+     "breed": "Pomeranian",
+     "p": 0.705
+    },
+    {
+     "breed": "Shiba Inu",
+     "p": 0.098
+    },
+    {
+     "breed": "Samoyed",
+     "p": 0.025
+    }
+   ],
+   "modelRight": true,
+   "isCat": true
+  },
+  {
+   "img": "p12.jpg",
+   "truth": "Pug",
+   "options": [
+    "Boxer",
+    "Pug",
+    "Havanese",
+    "American Bulldog"
+   ],
+   "model": [
+    {
+     "breed": "Pug",
+     "p": 0.675
+    },
+    {
+     "breed": "Boxer",
+     "p": 0.234
+    },
+    {
+     "breed": "American Bulldog",
+     "p": 0.023
+    }
+   ],
+   "modelRight": true,
+   "isCat": true
+  }
+ ]
+}
