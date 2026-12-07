@@ -1,0 +1,20 @@
+name: quiz-data
+# Manual. Picks 12 random test photos with a fixed seed, runs the INT8 model, commits quiz/ (images and answers).
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  quiz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+      - run: PYTHONPATH=src python scripts/make_quiz.py
+      - run: |
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          git add quiz; git commit -m "Quiz data [skip ci]" || echo none
+          git pull --rebase -q; git push
